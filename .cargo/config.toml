@@ -44,3 +44,9 @@ rustflags = [
     "--remap-path-prefix=/usr/local/cargo=",
     "--remap-path-prefix=/root/.cargo=",
 ]
+
+# Android/Termux cross-builds: the self-contained sysroot ships musl crt
+# objects and the panic-unwind lib, so the sysroot-provided rust-lld links a
+# static-pie aarch64 binary with no NDK or external toolchain required.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
